@@ -2,7 +2,7 @@
 
 stdio bridge for the hosted Faxify MCP server. It lets MCP clients that launch local stdio servers (Cursor, Claude Desktop's config file, Continue.dev and others) reach `https://mcp.faxify.com/api/v1/mcp` over HTTP.
 
-Clients that connect to remote MCP servers over OAuth don't need this package: in ChatGPT (developer mode) or as a Claude custom connector, add `https://mcp.faxify.com/api/v1/mcp` and sign in (see below).
+Clients that connect to remote MCP servers over OAuth don't need this package: add `https://mcp.faxify.com/api/v1/mcp` as a Claude custom connector, or as a custom MCP server in a ChatGPT Business or Enterprise/Edu workspace, and sign in (see below).
 
 ## Resources
 
@@ -80,19 +80,21 @@ Claude can connect to the Faxify MCP server directly over OAuth, with no token t
 
 On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**, and members then click **Connect** under **Customize → Connectors**. Anthropic's current steps: [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
-### For ChatGPT (developer mode)
+### For ChatGPT (Business and Enterprise/Edu)
 
-ChatGPT connects to the Faxify MCP server directly over OAuth, with no bridge. Developer mode is available on the web for Plus, Pro, Business, Enterprise and Education accounts:
+ChatGPT connects to the Faxify MCP server directly over OAuth; it can't use this stdio bridge. [OpenAI's help center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (checked Dec 5, 2026) gives full MCP, write actions included, only to ChatGPT Business and Enterprise/Edu workspaces, on the web. Pro can connect custom MCP servers with read and fetch permissions only, which can't send a fax (sending is a write action), and the article doesn't list Plus, Go or Free. OpenAI says Developer Mode no longer has to be on first. These limits are ChatGPT's: Faxify MCP itself works on every Faxify plan, including free.
 
-1. On chatgpt.com, open **Settings → Security and login** and turn on **Developer mode**
-2. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+** and create an app with the MCP URL `https://mcp.faxify.com/api/v1/mcp`
+On Business, an admin or owner adds the server:
+
+1. On chatgpt.com, open **Plugins** ([chatgpt.com/plugins](https://chatgpt.com/plugins)), select **+**, then **Add custom MCP server**
+2. Enter the URL `https://mcp.faxify.com/api/v1/mcp`, set up authentication (Faxify uses OAuth, so there's no key to paste) and select **Create as a plugin**
 3. Sign in to Faxify when prompted:
    - **Google SSO**: Sign in with your Google account
    - **Apple SSO**: Sign in with your Apple ID
    - **Email/OTP**: Enter your email and verify with the one-time password
-4. Once authenticated, the Faxify app is available in your ChatGPT chats
+4. Once authenticated, install the plugin, then type **@** in a new chat and pick the Faxify plugin
 
-OpenAI's current steps: [Developer mode](https://developers.openai.com/api/docs/guides/developer-mode).
+On Enterprise/Edu, admins grant selected members the right to connect custom MCP servers.
 
 ### For Other MCP-Compatible Applications
 
@@ -149,9 +151,9 @@ Most MCP clients use a JSON configuration file with the following structure:
 
 ### Authentication Methods
 
-**For ChatGPT (developer mode) and Claude custom connectors (OAuth, no bridge):**
+**For Claude custom connectors and ChatGPT Business or Enterprise/Edu (OAuth, no bridge):**
 
-1. Add the MCP URL `https://mcp.faxify.com/api/v1/mcp` as a developer-mode app in ChatGPT or as a Claude custom connector
+1. Add the MCP URL `https://mcp.faxify.com/api/v1/mcp` as a Claude custom connector, or as a custom MCP server plugin in ChatGPT (Business and Enterprise/Edu only, see [For ChatGPT](#for-chatgpt-business-and-enterpriseedu))
 2. Follow the OAuth authentication flow:
    - Sign in with **Google SSO**, **Apple SSO**, or **Email/OTP**
 3. Once authenticated, start using the Faxify connector directly

@@ -84,7 +84,7 @@ On Team and Enterprise plans, an Owner adds the connector under **Organization s
 
 ChatGPT connects to the Faxify MCP server directly over OAuth; it can't use this stdio bridge. [OpenAI's help center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (checked Dec 5, 2026) gives full MCP, write actions included, only to ChatGPT Business and Enterprise/Edu workspaces, on the web. Pro can connect custom MCP servers with read and fetch permissions only, which can't send a fax (sending is a write action), and the article doesn't list Plus, Go or Free. OpenAI says Developer Mode no longer has to be on first. These limits are ChatGPT's: Faxify MCP itself works on every Faxify plan, including free.
 
-On Business, an admin or owner adds the server:
+On both Business and Enterprise/Edu, an admin or owner adds the server. On Enterprise/Edu, admins can also give selected members the **Create plugins with MCPs** permission through role-based access control, so those members can add it too:
 
 1. On chatgpt.com, open **Plugins** ([chatgpt.com/plugins](https://chatgpt.com/plugins)), select **+**, then **Add custom MCP server**
 2. Enter the URL `https://mcp.faxify.com/api/v1/mcp`, set up authentication (Faxify uses OAuth, so there's no key to paste) and select **Create as a plugin**
@@ -93,8 +93,6 @@ On Business, an admin or owner adds the server:
    - **Apple SSO**: Sign in with your Apple ID
    - **Email/OTP**: Enter your email and verify with the one-time password
 4. Once authenticated, install the plugin, then type **@** in a new chat and pick the Faxify plugin
-
-On Enterprise/Edu, admins grant selected members the right to connect custom MCP servers.
 
 ### For Other MCP-Compatible Applications
 
